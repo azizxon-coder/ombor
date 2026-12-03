@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>📥 Omborga Kirim</h3>
+<div class="row">
+  <div class="col-md-7">
+    <div class="card p-4">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Mahsulot *</label>
+          <select name="product_id" id="product-select" class="form-select" required>
+            <option value="">Mahsulotni yozib qidiring...</option>
+            {% for p in products %}
+              <option value="{{ p.id }}">{{ p.name }} {% if p.brand %}({{ p.brand }}){% endif %} - Qoldiq: {{ p.stock_qty }} {{ p.unit }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label">Miqdor *</label><input type="number" step="0.001" name="qty" class="form-control" required></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Xarid narxi</label><input type="number" step="0.01" name="cost_price" class="form-control" value="0"></div>
+        </div>
+        <div class="mb-3"><label class="form-label">Yetkazuvchi</label><input type="text" name="supplier" class="form-control"></div>
+        <button type="submit" class="btn btn-success w-100">Kirimni saqlash</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <h5>Oxirgi kirimlar</h5>
+    <div class="card"><div class="card-body p-0">
+      <table class="table table-sm mb-0"><tbody>
+        {% for e in recent %}<tr><td>{{ e.product.name }}</td><td>+{{ e.qty }}</td><td class="text-muted small">{{ e.entry_date.strftime('%d.%m %H:%M') }}</td></tr>{% else %}<tr><td class="text-muted">Kirim yo'q</td></tr>{% endfor %}
+      </tbody></table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  new TomSelect("#product-select", {
+    plugins: ['dropdown_input'],
+    maxOptions: 500,
+    create: false
+  });
+</script>
+{% endblock %}

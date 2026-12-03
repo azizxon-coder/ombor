@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row mt-4">
+  <div class="col-md-6">
+    <div class="card bg-primary text-white p-4">
+      <h5>Faol mahsulotlar</h5>
+      <h2>{{ total_products }} ta</h2>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card bg-success text-white p-4">
+      <h5>Ombor qiymati (taxminiy)</h5>
+      <h2>{{ "{:,.0f}".format(total_value) }} so'm</h2>
+    </div>
+  </div>
+</div>
+
+<h4 class="mt-5">Oxirgi sotuvlar</h4>
+<div class="card">
+  <div class="card-body">
+    {% if recent_sales %}
+      <table class="table mb-0">
+        <thead><tr><th>Mahsulot</th><th>Miqdor</th><th>Narx</th><th>Sana</th></tr></thead>
+        <tbody>
+          {% for s in recent_sales %}
+          <tr>
+            <td>{{ s.product.name }}</td>
+            <td>{{ s.qty }} {{ s.product.unit }}</td>
+            <td>{{ "{:,.0f}".format(s.unit_price * s.qty) }} so'm</td>
+            <td>{{ s.sale_date.strftime('%d.%m.%Y %H:%M') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-muted">Hali sotuv yo'q</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

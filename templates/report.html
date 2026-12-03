@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>📈 Hisobotlar</h3>
+
+<div class="row mt-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header bg-primary text-white">Oylik tushum</div>
+      <div class="card-body">
+        <table class="table table-sm">
+          <thead><tr><th>Oy</th><th class="text-end">Tushum (so'm)</th></tr></thead>
+          <tbody>
+            {% for row in monthly_sales %}
+            <tr>
+              <td>{{ row.month }}</td>
+              <td class="text-end">{{ "{:,.0f}".format(row.total) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="text-muted">Ma'lumot yo'q</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header bg-success text-white">TOP-10 Mahsulot</div>
+      <div class="card-body">
+        <table class="table table-sm">
+          <thead><tr><th>Mahsulot</th><th class="text-end">Sotilgan</th><th class="text-end">Summa</th></tr></thead>
+          <tbody>
+            {% for row in top_products %}
+            <tr>
+              <td>{{ row.name }}</td>
+              <td class="text-end">{{ row.total_qty }}</td>
+              <td class="text-end">{{ "{:,.0f}".format(row.total_sum) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="text-muted">Ma'lumot yo'q</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{% if product %}Tahrirlash{% else %}Yangi mahsulot{% endif %}</h3>
+
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Mahsulot nomi *</label>
+          <input type="text" name="name" class="form-control" required
+                 value="{{ product.name if product else '' }}" autofocus>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Kod</label>
+          <input type="text" name="code" class="form-control" 
+                 value="{{ product.code if product else '' }}" placeholder="Masalan: ART-001">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Brend</label>
+          <input type="text" name="brand" class="form-control" 
+                 value="{{ product.brand if product else '' }}" placeholder="Masalan: Samsung">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Kategoriya</label>
+          <input type="text" name="category" class="form-control" 
+                 value="{{ product.category if product else '' }}" placeholder="Masalan: Elektronika">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Birligi</label>
+          <select name="unit" class="form-select">
+            {% set units = ['dona', 'kg', 'litr', 'metr'] %}
+            {% for u in units %}
+              <option value="{{ u }}" {% if product and product.unit == u %}selected{% endif %}>{{ u }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Narxi (so'm)</label>
+          <input type="number" step="0.01" name="price" class="form-control"
+                 value="{{ product.price if product else 0 }}">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Miqdori (qoldiq) *</label>
+          <input type="number" step="0.001" name="stock_qty" class="form-control"
+                 value="{{ product.stock_qty if product else 0 }}" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Saqlash</button>
+      <a href="/mahsulotlar" class="btn btn-secondary">Bekor qilish</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
